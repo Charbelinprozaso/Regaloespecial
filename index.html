@@ -1,843 +1,1027 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3eee5">
-  <meta name="description" content="Tres canciones y una pequeña nota para ti.">
-  <title>Un ratito contigo</title>
-
-  <style>
-
-    :root {
-      --paper: #f3eee5;
-      --ink: #303d32;
-      --muted: #77796c;
-      --orange: #b65335;
-      --line: #d9d6c9;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Arial, sans-serif;
-    }
-
-    button,
-    a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    button:focus-visible,
-    a:focus-visible {
-      outline: 3px solid var(--orange);
-      outline-offset: 6px;
-    }
-
-    /* ==========================================================
-       ENCABEZADO
-       ========================================================== */
-    header {
-      max-width: 1200px;
-      margin: auto;
-      padding: 30px 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .brand {
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .stamp {
-      font: italic 18px Georgia, serif;
-      color: var(--orange);
-    }
-
-    main {
-      max-width: 1200px;
-      margin: auto;
-      padding: 0 48px;
-    }
-
-    /* ==========================================================
-       HERO (título + casete)
-       ========================================================== */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 60px;
-      padding: 75px 0 60px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      font-size: 10px;
-      letter-spacing: 2.8px;
-      text-transform: uppercase;
-      color: var(--orange);
-      font-weight: bold;
-    }
-
-    .hero h1 {
-      font: normal clamp(56px, 6.7vw, 88px)/1.02 Georgia, serif;
-      letter-spacing: -4px;
-      margin: 22px 0;
-    }
-
-    .hero h1 em {
-      font-weight: normal;
-      color: var(--orange);
-    }
-
-    .intro {
-      font-size: 15px;
-      line-height: 1.8;
-      max-width: 350px;
-      color: #646b60;
-    }
-
-    .jump {
-      display: inline-flex;
-      gap: 30px;
-      margin-top: 22px;
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--ink);
-      padding-bottom: 10px;
-      font-size: 12px;
-    }
-
-    /* ---------- Ilustración del casete ---------- */
-    .art {
-      position: relative;
-      min-height: 350px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .halo {
-      position: absolute;
-      width: 330px;
-      height: 330px;
-      border-radius: 50%;
-      background: #e2e2d5;
-    }
-
-    .cassette {
-      width: 350px;
-      max-width: 100%;
-      height: 225px;
-      border: 2px solid #3b443b;
-      background: #697761;
-      border-radius: 14px;
-      transform: rotate(-9deg);
-      box-shadow: 12px 22px 0 #333d3215;
-      position: relative;
-      padding: 22px;
-    }
-
-    .cassette::before,
-    .cassette::after {
-      content: '+';
-      position: absolute;
-      color: #d0d1b8;
-      font-size: 18px;
-      top: 5px;
-    }
-
-    .cassette::before {
-      left: 9px;
-    }
-
-    .cassette::after {
-      right: 9px;
-    }
-
-    .tape-label {
-      height: 135px;
-      background: #eee7d7;
-      border-radius: 5px;
-      padding: 13px 18px;
-      text-align: center;
-      border-bottom: 16px solid #b65335;
-    }
-
-    .handwriting {
-      font: italic 25px Georgia, serif;
-      border-bottom: 1px solid #c9c5b6;
-      padding-bottom: 7px;
-    }
-
-    .reels {
-      background: #363f35;
-      border-radius: 30px;
-      height: 43px;
-      margin: 12px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 15px;
-    }
-
-    .reel {
-      width: 33px;
-      height: 33px;
-      border: 7px dashed #e8e0cf;
-      background: #6b715f;
-      border-radius: 50%;
-    }
-
-    .tape-bottom {
-      border: 1px solid #adb39a;
-      position: absolute;
-      bottom: 0;
-      left: 60px;
-      right: 60px;
-      height: 40px;
-      clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
-      background: #56634f;
-    }
-
-    .side {
-      position: absolute;
-      left: 18px;
-      bottom: 14px;
-      color: #e8e0cf;
-      font-size: 12px;
-    }
-
-    .art-note {
-      position: absolute;
-      bottom: 0;
-      right: 5px;
-      font: italic 17px Georgia, serif;
-      color: #7a7e6a;
-      transform: rotate(-5deg);
-    }
-
-    .spark {
-      position: absolute;
-      top: 10px;
-      right: 25px;
-      font-size: 44px;
-      color: var(--orange);
-    }
-
-    /* ==========================================================
-       COLECCIÓN DE CANCIONES
-       ========================================================== */
-    .collection {
-      padding: 30px 0 55px;
-      border-top: 1px solid var(--line);
-      scroll-margin-top: 25px;
-    }
-
-    .section-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 25px;
-    }
-
-    .section-top h2 {
-      font: normal 30px Georgia, serif;
-      margin: 0;
-    }
-
-    .small {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .tracks {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .track {
-      background: transparent;
-      text-align: left;
-      color: var(--ink);
-      border: 1px solid var(--line);
-      padding: 23px;
-      cursor: pointer;
-      transition: transform .2s, background .2s;
-    }
-
-    .track:hover {
-      background: #e8e6db;
-      transform: translateY(-5px);
-    }
-
-    .topline {
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      letter-spacing: 1px;
-      color: var(--muted);
-    }
-
-    /* ---------- Portada / disco ---------- */
-    .cover {
-      height: 150px;
-      margin: 20px 0;
-      display: grid;
-      place-items: center;
-      position: relative;
-      overflow: hidden;
-      background: #dedfd0;
-    }
-
-    .cover.two {
-      background: #e3c6b3;
-    }
-
-    .cover.three {
-      background: #cbd5d4;
-    }
-
-    .disc {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      background: repeating-radial-gradient(circle,
-          #303c34 0px, #303c34 3px,
-          #445046 4px, #303c34 5px);
-      display: grid;
-      place-items: center;
-      box-shadow: 7px 8px 12px #0002;
-      transition: transform .5s;
-    }
-
-    .track:hover .disc {
-      transform: rotate(35deg);
-    }
-
-    .disc::before {
-      content: '♡';
-      width: 43px;
-      height: 43px;
-      border-radius: 50%;
-      background: #d5b16e;
-      display: grid;
-      place-items: center;
-      font-size: 22px;
-      color: #443d2d;
-    }
-
-    .two .disc::before {
-      background: #c5765d;
-    }
-
-    .three .disc::before {
-      background: #abc2c4;
-    }
-
-    /* ---------- Texto de cada tarjeta ---------- */
-    .track h3 {
-      font: normal 28px Georgia, serif;
-      margin: 0 0 8px;
-    }
-
-    .artist {
-      font-size: 11px;
-      color: #71786a;
-    }
-
-    .caption {
-      margin: 23px 0 0;
-      border-top: 1px solid var(--line);
-      padding-top: 16px;
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    /* ==========================================================
-       CIERRE Y BOTONES
-       ========================================================== */
-    .closing {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-      border-top: 1px solid var(--line);
-      padding: 38px 0 50px;
-    }
-
-    .closing p {
-      font: italic 23px/1.4 Georgia, serif;
-      max-width: 470px;
-      margin: 0;
-    }
-
-    .letter-btn,
-    .listen {
-      background: var(--ink);
-      color: var(--paper);
-      border: 0;
-      padding: 17px 25px;
-      cursor: pointer;
-      font-size: 12px;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .letter-btn:hover,
-    .listen:hover {
-      background: #485943;
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 20px 0 28px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    /* ==========================================================
-       VENTANA MODAL (NOTA)
-       ========================================================== */
-    dialog {
-      background: var(--paper);
-      color: var(--ink);
-      border: 1px solid #bdc1ad;
-      padding: 45px;
-      width: 490px;
-      max-width: calc(100% - 32px);
-    }
-
-    dialog::backdrop {
-      background: #1b261dc9;
-      backdrop-filter: blur(5px);
-    }
-
-    .close {
-      position: absolute;
-      right: 15px;
-      top: 12px;
-      border: 0;
-      background: none;
-      font-size: 24px;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    dialog h2 {
-      font: normal 39px Georgia, serif;
-      margin: 20px 0;
-    }
-
-    dialog p {
-      font: normal 18px/1.8 Georgia, serif;
-    }
-
-    dialog .eyebrow {
-      font: bold 10px Arial, sans-serif;
-    }
-
-    .modal-artist {
-      font: 12px Arial, sans-serif !important;
-      color: var(--muted);
-    }
-
-    .endnote {
-      font: italic 15px Georgia, serif !important;
-      color: var(--orange);
-    }
-
-    /* ==========================================================
-       RESPONSIVE (móvil)
-       ========================================================== */
-    @media (max-width: 700px) {
-      header {
-        padding: 24px;
-      }
-
-      .brand {
-        font-size: 10px;
-      }
-
-      main {
-        padding: 0 24px;
-      }
-
-      /* Hero */
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        padding: 45px 0 35px;
-      }
-
-      .hero h1 {
-        font-size: 65px;
-        letter-spacing: -3px;
-      }
-
-      .hero .intro {
-        max-width: 100%;
-      }
-
-      /* Casete */
-      .art {
-        min-height: 300px;
-        margin: 10px 0;
-      }
-
-      .halo {
-        width: 260px;
-        height: 260px;
-      }
-
-      .cassette {
-        width: 300px;
-        height: 205px;
-        padding: 19px;
-      }
-
-      .tape-label {
-        height: 125px;
-      }
-
-      .handwriting {
-        font-size: 22px;
-      }
-
-      .art-note {
-        font-size: 15px;
-      }
-
-      .spark {
-        right: 5px;
-        top: 0;
-      }
-
-      /* Tarjetas de canciones */
-      .tracks {
-        grid-template-columns: 1fr;
-      }
-
-      .track {
-        padding: 20px;
-        display: grid;
-        grid-template-columns: 95px 1fr;
-        column-gap: 20px;
-      }
-
-      .cover {
-        grid-column: 1;
-        grid-row: 2 / 5;
-        height: 100px;
-        margin: 15px 0 0;
-      }
-
-      .disc {
-        width: 80px;
-        height: 80px;
-      }
-
-      .disc::before {
-        width: 30px;
-        height: 30px;
-        font-size: 16px;
-      }
-
-      .topline {
-        grid-column: 1 / 3;
-      }
-
-      .track h3 {
-        grid-column: 2;
-        margin-top: 17px;
-        font-size: 25px;
-      }
-
-      .artist {
-        grid-column: 2;
-      }
-
-      .caption {
-        grid-column: 2;
-        margin-top: 12px;
-        padding-top: 10px;
-        font-size: 11px;
-      }
-
-      /* Secciones */
-      .section-top {
-        align-items: start;
-        gap: 15px;
-      }
-
-      .section-top h2 {
-        font-size: 27px;
-      }
-
-      .section-top .small {
-        max-width: 85px;
-        text-align: right;
-        line-height: 1.5;
-      }
-
-      .closing {
-        align-items: start;
-        flex-direction: column;
-      }
-
-      .closing p {
-        font-size: 23px;
-      }
-
-      dialog {
-        padding: 35px 27px;
-      }
-
-      footer {
-        gap: 15px;
-        line-height: 1.6;
-      }
-    }
-
-    /* Accesibilidad: sin animaciones si el usuario lo prefiere */
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        scroll-behavior: auto !important;
-        transition: none !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Para Pau ❤️</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    background: #090913;
+    color: white;
+}
+
+body {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    font-family: system-ui, sans-serif;
+}
+
+.film {
+    position: relative;
+    width: min(100%, 460px, calc(100svh * 9 / 16));
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    background: #100f24;
+    box-shadow: 0 0 70px #6e579733;
+    isolation: isolate;
+}
+
+canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.top {
+    position: absolute;
+    top: 5%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: #e2d0b6;
+}
+
+.words {
+    position: absolute;
+    bottom: 14%;
+    left: 8%;
+    right: 8%;
+    text-align: center;
+    pointer-events: none;
+}
+
+.chapter {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #e8be8b;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 6.5vw, 38px);
+    font-weight: normal;
+    line-height: 1.15;
+    margin: 0;
+    color: #fff5e9;
+    text-shadow: 0 3px 24px #1a092e;
+}
+
+.sub {
+    font-size: 14px;
+    color: #e9dbe8;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.controls {
+    position: absolute;
+    bottom: 3%;
+    left: 7%;
+    right: 7%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+button {
+    color: #fff2dc;
+    background: #ffffff0e;
+    border: 1px solid #ffffff25;
+    border-radius: 50px;
+    padding: 9px 15px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.track {
+    flex: 1;
+    height: 3px;
+    background: #ffffff25;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0;
+    height: 100%;
+    background: #f8c88e;
+}
+
+.cover {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    padding: 9%;
+    background: radial-gradient(
+        ellipse at 50% 35%,
+        #352248b8,
+        #0b0b1deb 75%
+    );
+    z-index: 2;
+}
+
+.cover[hidden] {
+    display: none;
+}
+
+.cover small {
+    letter-spacing: 4px;
+    color: #d9b88d;
+    font-size: 10px;
+}
+
+.cover h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 8vw, 46px);
+    font-weight: normal;
+    color: #fff1de;
+    margin: 20px 0;
+}
+
+.cover p {
+    font-size: 13px;
+    color: #dbcedf;
+    line-height: 1.6;
+}
+
+.cover button {
+    justify-self: center;
+    margin-top: 20px;
+    background: #f3d3aa;
+    color: #261a30;
+    border: 0;
+    padding: 13px 28px;
+    font-weight: 600;
+}
+
+.orn {
+    font-size: 40px;
+    color: #f5c991;
+    margin-bottom: 20px;
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+        text-shadow: 0 0 30px #f5c991;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orn {
+        animation: none;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-  <!-- ========================= ENCABEZADO ========================= -->
-  <header>
-    <span class="brand">Una pequeña dedicatoria</span>
-    <span class="stamp">para ti, amor♡</span>
-  </header>
+<main class="film">
 
-  <main>
+    <canvas id="canvas" aria-hidden="true"></canvas>
 
-    <!-- ========================= HERO ========================= -->
-    <section class="hero">
-      <div>
-        <h1>Un ratito<br><em>contigo.</em></h1>
+    <div class="top">PARA PAU</div>
 
-        <p class="intro">
-          Hay tres canciones que me hacen pensar en un futuro contigo
-          y unas cuantas cosas que quería decirte.
-        </p>
+    <div class="words" id="words">
+        <div class="chapter" id="chapter"></div>
+        <h1 id="headline"></h1>
+        <p class="sub" id="sub"></p>
+    </div>
 
-        <a class="jump" href="#canciones">
-          Elige una canción <span aria-hidden="true">↘</span>
-        </a>
-      </div>
+    <div class="controls">
 
-      <!-- Ilustración del casete -->
-      <div class="art" role="img"
-           aria-label="Ilustración de un casete con la dedicatoria: para cuando quieras sonreír">
-        <div class="halo"></div>
-        <span class="spark">✧</span>
+        <button id="pause" aria-label="Pausar o continuar">
+            Ⅱ
+        </button>
 
-        <div class="cassette">
-          <div class="tape-label">
-            <div class="handwriting">para cuando quieras sonreír</div>
-            <div class="reels">
-              <span class="reel"></span>
-              <span class="reel"></span>
-            </div>
-          </div>
-          <span class="side">A</span>
-          <div class="tape-bottom"></div>
+        <div class="track">
+            <div class="progress" id="progress"></div>
         </div>
 
-        <span class="art-note">Hecho con un poquito de nervios.</span>
-      </div>
-    </section>
-
-    <!-- ========================= CANCIONES ========================= -->
-    <section class="collection" id="canciones">
-      <div class="section-top">
-        <h2>Tres formas de decirlo</h2>
-        <span class="small">Cada canción guarda una nota.</span>
-      </div>
-
-      <div class="tracks">
-
-        <!-- Canción 1 -->
-        <button class="track" data-song="0" aria-label="Leer la nota de Valentine">
-          <span class="topline">
-            <span>01 / UNA SONRISA</span>
-            <span>↗</span>
-          </span>
-          <span class="cover"><span class="disc"></span></span>
-          <h3>Valentine</h3>
-          <span class="artist">Laufey</span>
-          <span class="caption">Para esos nervios bonitos <span>＋</span></span>
+        <button id="replay" aria-label="Repetir">
+            ↻
         </button>
 
-        <!-- Canción 2 -->
-        <button class="track" data-song="1" aria-label="Leer la nota de Best Part">
-          <span class="topline">
-            <span>02 / UN RATITO MÁS</span>
-            <span>↗</span>
-          </span>
-          <span class="cover two"><span class="disc"></span></span>
-          <h3>Best Part</h3>
-          <span class="artist">Daniel Caesar &amp; H.E.R.</span>
-          <span class="caption">Para acompañarte hoy <span>＋</span></span>
+    </div>
+
+    <div class="cover" id="cover">
+
+        <div class="orn">✧</div>
+
+        <small>UNA PEQUEÑA HISTORIA</small>
+
+        <h2>
+            Qué bonito<br>
+            coincidir contigo.
+        </h2>
+
+        <p>
+            Entre tantas personas,<br>
+            tantos lugares y tantos momentos...
+        </p>
+
+        <button id="start">
+            Comenzar historia
         </button>
 
-        <!-- Canción 3 -->
-        <button class="track" data-song="2" aria-label="Leer la nota de Beyond">
-          <span class="topline">
-            <span>03 / LO QUE SIGUE</span>
-            <span>↗</span>
-          </span>
-          <span class="cover three"><span class="disc"></span></span>
-          <h3>Beyond</h3>
-          <span class="artist">Leon Bridges</span>
-          <span class="caption">Para seguir conociéndote <span>＋</span></span>
-        </button>
+    </div>
 
-      </div>
-    </section>
+</main>
 
-    <!-- ========================= CIERRE ========================= -->
-    <section class="closing">
-      <p>
-        Estas canciones no expresan en su totalidad mis sentimientos.<br>
-        Sin embargo no hay palabras suficientes para ello.
-      </p>
-      <button class="letter-btn" id="letter">Una cosita más &nbsp; ♡</button>
-    </section>
+<script>
 
-    <footer>
-      <!-- Ventana modal que muestra cada nota -->
-      <dialog id="note" aria-labelledby="note-title">
-        <button class="close" aria-label="Cerrar nota">×</button>
-        <span class="eyebrow" id="note-label"></span>
-        <h2 id="note-title"></h2>
-        <p class="modal-artist" id="note-artist"></p>
-        <p id="note-text"></p>
-        <a class="listen" id="listen" target="_blank" rel="noopener noreferrer">
-          Escuchar la canción ↗
-        </a>
-        <p class="endnote" id="note-end"></p>
-      </dialog>
+// ========================================
+// TEXTOS Y DURACIÓN DE LAS ESCENAS
+// ========================================
 
-      <!-- ========================= JAVASCRIPT ========================= -->
-      <script>
-        // Datos de las tres canciones
-        const songs = [
-          {
-            title: 'Valentine',
-            artist: 'Laufey',
-            text: 'Esta es por esa sonrisa medio tonta que aparece cada que veo un mensaje tuyo.',
-            url: 'https://www.youtube.com/watch?v=tyKu0uZS86Q'
-          },
-          {
-            title: 'Best Part',
-            artist: 'Daniel Caesar & H.E.R.',
-            text: 'Esta es porque cada vez que veo un mensajito tuyo es la mejor parte de mi día, y me gusta mucho hablar contigo aunque a veces no sea mucho.',
-            url: 'https://www.youtube.com/watch?v=hKgl5-lkT8U'
-          },
-          {
-            title: 'Beyond',
-            artist: 'Leon Bridges',
-            text: 'Hay algo bonito en cómo nos hemos ido conociendo. A mí me está gustando conocerte, y quería tener un pequeño detalle contigo.',
-            url: 'https://www.youtube.com/watch?v=ELPOCJvDz3w'
-          }
-        ];
+const scenes = [
 
-        const dialog = document.querySelector('#note');
-        let opener; // elemento que abrió el modal (para devolver el foco al cerrar)
+    {
+        start: 0,
+        end: 8,
+        chapter: "Capítulo I · Una página en blanco",
+        title: "Toda historia empieza en algún lugar.",
+        sub: "La nuestra comenzó con una coincidencia."
+    },
 
-        // Muestra el modal con el contenido recibido
-        function show(title, artist, text, label, url) {
-          opener = document.activeElement;
+    {
+        start: 8,
+        end: 16,
+        chapter: "Capítulo II · Dos caminos",
+        title: "Entre tantas personas...",
+        sub: "Qué bonito que nuestros caminos se cruzaran."
+    },
 
-          document.querySelector('#note-title').textContent = title;
-          document.querySelector('#note-artist').textContent = artist;
-          document.querySelector('#note-text').textContent = text;
-          document.querySelector('#note-label').textContent = label;
+    {
+        start: 16,
+        end: 24,
+        chapter: "Capítulo III · Pequeños momentos",
+        title: "Hay momentos que se vuelven especiales.",
+        sub: "Una conversación, una sonrisa, una tarde juntos."
+    },
 
-          const link = document.querySelector('#listen');
-          link.hidden = !url;
-          if (url) link.href = url;
+    {
+        start: 24,
+        end: 32,
+        chapter: "Capítulo IV · Un universo",
+        title: "Me gusta descubrir el mundo contigo.",
+        sub: "Incluso cuando lo vemos de formas diferentes."
+    },
 
-          document.querySelector('#note-end').textContent = url
-            ? 'Si la escuchas, luego me cuentas qué te pareció.'
-            : 'De mí, para ti. ♡';
+    {
+        start: 32,
+        end: 42,
+        chapter: "Continuará...",
+        title: "Te amo, Paulina.",
+        sub: "Mi parte favorita es todo lo que aún podemos escribir."
+    }
 
-          dialog.showModal();
+];
+
+
+// ========================================
+// CONFIGURACIÓN GENERAL
+// ========================================
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const W = 420;
+const H = 746;
+
+const duration = scenes[scenes.length - 1].end;
+
+const chapter = document.getElementById("chapter");
+const headline = document.getElementById("headline");
+const sub = document.getElementById("sub");
+const words = document.getElementById("words");
+const progress = document.getElementById("progress");
+const pause = document.getElementById("pause");
+const cover = document.getElementById("cover");
+
+const reducedMotion = matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+let t = 0;
+let last = 0;
+let playing = false;
+let index = -1;
+
+
+// ========================================
+// FUNCIONES MATEMÁTICAS
+// ========================================
+
+function clamp(x) {
+    return Math.max(0, Math.min(1, x));
+}
+
+function ease(x) {
+    x = clamp(x);
+    return x * x * (3 - 2 * x);
+}
+
+function mix(a, b, x) {
+    return a + (b - a) * x;
+}
+
+function rnd(i) {
+
+    let x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+
+    return x - Math.floor(x);
+}
+
+function resize() {
+
+    const r = canvas.getBoundingClientRect();
+
+    const d = Math.min(
+        window.devicePixelRatio || 1, 2
+    );
+
+    canvas.width = Math.round(r.width * d);
+    canvas.height = Math.round(r.height * d);
+
+    ctx.setTransform(
+        canvas.width / W,
+        0,
+        0,
+        canvas.height / H,
+        0,
+        0
+    );
+
+    draw(t);
+}
+
+
+// ========================================
+// LÍNEAS Y EFECTOS LUMINOSOS
+// ========================================
+
+function line(points, color, width = 1) {
+
+    ctx.beginPath();
+
+    points.forEach((p, i) => {
+
+        if (i === 0) {
+            ctx.moveTo(...p);
+        } else {
+            ctx.lineTo(...p);
         }
 
-        // Clic en cada canción
-        document.querySelectorAll('[data-song]').forEach(button => {
-          button.addEventListener('click', () => {
-            const i = Number(button.dataset.song);
-            const s = songs[i];
-            show(s.title, s.artist, s.text, `Nota 0${i + 1} · Para ti`, s.url);
-          });
-        });
+    });
 
-        // Botón "Una cosita más"
-        document.querySelector('#letter').addEventListener('click', () => {
-          show(
-            'Me dieron ganas de hacerte sonreír.',
-            '',
-            'Porque realmente me has hecho ser muy feliz y aunque todo esto puede que no sea suficiente, espero te guste'
-          );
-        });
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+}
 
-        // Cerrar con la X
-        document.querySelector('.close').addEventListener('click', () => dialog.close());
+function glow(x, y, r, color = "#f6c98d", a = 1) {
 
-        // Cerrar al hacer clic fuera del cuadro
-        dialog.addEventListener('click', e => {
-          if (e.target === dialog) {
-            const r = dialog.getBoundingClientRect();
-            const fuera =
-              e.clientX < r.left || e.clientX > r.right ||
-              e.clientY < r.top || e.clientY > r.bottom;
-            if (fuera) dialog.close();
-          }
-        });
+    ctx.save();
 
-        // Al cerrar, devolver el foco al elemento que abrió el modal
-        dialog.addEventListener('close', () => opener?.focus());
-      </script>
-    </footer>
+    ctx.globalAlpha *= a;
 
-  </main>
+    let g = ctx.createRadialGradient(
+        x, y, 0,
+        x, y, r * 4
+    );
+
+    g.addColorStop(0, color);
+    g.addColorStop(0.18, color + "80");
+    g.addColorStop(1, color + "00");
+
+    ctx.fillStyle = g;
+
+    ctx.beginPath();
+    ctx.arc(x, y, r * 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#fff3de";
+
+    ctx.beginPath();
+    ctx.arc(x, y, Math.max(0.7, r * 0.45), 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+}
+
+function star(x, y, r, color = "#e9c995") {
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 0.9;
+
+    ctx.beginPath();
+
+    ctx.moveTo(x - r, y);
+    ctx.quadraticCurveTo(x, y, x, y - r * 1.4);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.quadraticCurveTo(x, y, x, y + r * 1.4);
+    ctx.quadraticCurveTo(x, y, x - r, y);
+
+    ctx.stroke();
+}
+
+
+// ========================================
+// FONDO ANIMADO DE ESTRELLAS
+// ========================================
+
+function sky(time) {
+
+    const g = ctx.createLinearGradient(0, 0, W, H);
+
+    g.addColorStop(0, "#13152e");
+    g.addColorStop(0.55, "#241632");
+    g.addColorStop(1, "#0d0d20");
+
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    let nebula = ctx.createRadialGradient(
+        205, 300, 0,
+        205, 300, 250
+    );
+
+    nebula.addColorStop(0, "#77518b33");
+    nebula.addColorStop(1, "#77518b00");
+
+    ctx.fillStyle = nebula;
+    ctx.fillRect(0, 0, W, H);
+
+    for (let i = 0; i < 100; i++) {
+
+        let x = rnd(i + 1) * W;
+        let y = rnd(i + 150) * H;
+
+        let opacity = 0.12 + 0.58 * rnd(i + 80) *
+            (0.75 + 0.25 * Math.sin(time * 0.8 + i));
+
+        ctx.fillStyle = `rgba(255,235,209,${opacity})`;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            x,
+            y,
+            0.4 + rnd(i + 321) * 1.15,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+    }
+
+    ctx.strokeStyle = "#e6c39120";
+    ctx.lineWidth = 1;
+
+    ctx.strokeRect(15, 15, W - 30, H - 30);
+}
+
+
+// ========================================
+// ESCENA 1: LIBRO ANIMADO
+// ========================================
+
+function book(open, alpha = 1) {
+
+    ctx.save();
+
+    ctx.translate(210, 365);
+    ctx.globalAlpha *= alpha;
+
+    ctx.shadowColor = "#e9b8aa55";
+    ctx.shadowBlur = 25;
+
+    const w = 108 * open;
+
+    // Portada del libro
+
+    ctx.fillStyle = "#6b394b";
+    ctx.beginPath();
+
+    ctx.moveTo(0, 24);
+
+    ctx.quadraticCurveTo(-w * 0.6, -10, -w - 8, 0);
+    ctx.lineTo(-w - 8, 78);
+    ctx.quadraticCurveTo(-w * 0.45, 65, 0, 92);
+
+    ctx.quadraticCurveTo(w * 0.45, 65, w + 8, 78);
+    ctx.lineTo(w + 8, 0);
+    ctx.quadraticCurveTo(w * 0.6, -10, 0, 24);
+
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+
+    // Páginas
+
+    for (const side of [-1, 1]) {
+
+        ctx.fillStyle =
+            side === -1 ? "#e7c9a4" : "#fff0ce";
+
+        ctx.beginPath();
+
+        ctx.moveTo(0, 23);
+
+        ctx.quadraticCurveTo(
+            side * w * 0.45, -5,
+            side * w, -1
+        );
+
+        ctx.lineTo(side * w, 68);
+
+        ctx.quadraticCurveTo(
+            side * w * 0.45, 60,
+            0, 85
+        );
+
+        ctx.closePath();
+        ctx.fill();
+
+        // Líneas de escritura
+
+        for (let j = 0; j < 4; j++) {
+
+            ctx.strokeStyle = "#b89b7d88";
+            ctx.lineWidth = 1;
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                side * 12 * open,
+                28 + j * 10
+            );
+
+            ctx.quadraticCurveTo(
+                side * w * 0.5,
+                11 + j * 10,
+                side * w * 0.85,
+                12 + j * 10
+            );
+
+            ctx.stroke();
+        }
+    }
+
+    line([[0, 23], [0, 84]], "#ac805d", 1.1);
+
+    ctx.restore();
+}
+
+
+// ========================================
+// PARTÍCULAS MÁGICAS
+// ========================================
+
+function particles(x, y, p, time) {
+
+    for (let i = 0; i < 36; i++) {
+
+        let a = rnd(i + 10) * Math.PI * 2;
+        let r = 15 + rnd(i + 95) * 110 * p;
+
+        glow(
+            x + Math.cos(a) * r,
+            y + Math.sin(a) * r * 0.78,
+            1 + rnd(i + 71) * 1.2,
+            i % 3 === 0 ? "#dca5ef" : "#f5c98d",
+            (1 - rnd(i + 130) * 0.6) *
+            Math.sin(Math.PI * clamp(p * 0.8))
+        );
+    }
+}
+
+
+// ========================================
+// ESCENA 2: DOS CAMINOS QUE SE ENCUENTRAN
+// ========================================
+
+function paths(p, time) {
+
+    const q = ease(p);
+
+    for (let j = 0; j < 2; j++) {
+
+        let color = j ? "#f4c18b" : "#cda5f5";
+
+        let pts = [];
+
+        for (let i = 0; i < 45; i++) {
+
+            let k = q * i / 44;
+
+            if (j) {
+
+                pts.push([
+                    mix(380, 210, k),
+                    mix(415, 285, k) +
+                    Math.sin(k * Math.PI) * 45
+                ]);
+
+            } else {
+
+                pts.push([
+                    mix(40, 210, k),
+                    mix(165, 285, k) -
+                    Math.sin(k * Math.PI) * 45
+                ]);
+
+            }
+        }
+
+        line(pts, color + "88", 1.3);
+
+        let tip = pts[pts.length - 1];
+
+        glow(...tip, 5, color);
+    }
+
+    if (p > 0.65) {
+
+        particles(
+            210,
+            285,
+            (p - 0.65) / 0.35,
+            time
+        );
+    }
+}
+
+
+// ========================================
+// ESCENA 3: PEQUEÑO SISTEMA PLANETARIO
+// ========================================
+
+function orbit(p, time) {
+
+    let x = 210;
+    let y = 290;
+
+    for (let i = 0; i < 3; i++) {
+
+        ctx.save();
+
+        ctx.translate(x, y);
+        ctx.rotate(-0.55 + i * 0.55);
+
+        ctx.strokeStyle = [
+            "#e7b5cc55",
+            "#e8c79477",
+            "#a98ce966"
+        ][i];
+
+        ctx.beginPath();
+
+        ctx.ellipse(
+            0,
+            0,
+            65 + i * 29,
+            32 + i * 15,
+            0,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.stroke();
+
+        let a = time * 0.55 + i * 2.1;
+
+        glow(
+            Math.cos(a) * (65 + i * 29),
+            Math.sin(a) * (32 + i * 15),
+            3,
+            i % 2 ? "#e7b5cc" : "#f5cf9d"
+        );
+
+        ctx.restore();
+    }
+
+    glow(x, y, 12, "#e9b7c8", 0.8);
+
+    star(x, y, 19);
+}
+
+
+// ========================================
+// ESCENA 4: CONSTELACIÓN
+// ========================================
+
+function constellation(p) {
+
+    let pts = [
+        [108, 275],
+        [146, 205],
+        [210, 240],
+        [262, 175],
+        [315, 254],
+        [266, 333],
+        [195, 310],
+        [108, 275]
+    ];
+
+    let count = Math.max(
+        1,
+        Math.floor(pts.length * ease(p * 1.4))
+    );
+
+    line(
+        pts.slice(0, count),
+        "#d6b4ef99",
+        1.3
+    );
+
+    for (let i = 0; i < count; i++) {
+
+        glow(
+            ...pts[i],
+            3,
+            i % 2 ? "#e8baee" : "#f4cb96"
+        );
+    }
+}
+
+
+// ========================================
+// ESCENA 5: CORAZÓN DE ESTRELLAS
+// ========================================
+
+function heart(p, time) {
+
+    let pts = [];
+
+    for (let i = 0; i <= 120; i++) {
+
+        let a = i / 120 * Math.PI * 2;
+
+        let x = 16 * Math.pow(Math.sin(a), 3);
+
+        let y =
+            13 * Math.cos(a)
+            - 5 * Math.cos(2 * a)
+            - 2 * Math.cos(3 * a)
+            - Math.cos(4 * a);
+
+        pts.push([
+            210 + 6.4 * x,
+            280 - 6.4 * y
+        ]);
+    }
+
+    const count = Math.max(
+        2,
+        Math.floor(pts.length * ease(p * 1.5))
+    );
+
+    line(
+        pts.slice(0, count),
+        "#eec39b",
+        1.7
+    );
+
+    for (let i = 0; i < count; i += 10) {
+
+        glow(
+            ...pts[i],
+            2.2,
+            "#f6cd9f"
+        );
+    }
+
+    // Nombre dentro del corazón
+
+    if (p > 0.6) {
+
+        ctx.save();
+
+        ctx.globalAlpha = ease((p - 0.6) / 0.3);
+
+        ctx.fillStyle = "#fff2db";
+        ctx.font = "italic 29px Georgia";
+        ctx.textAlign = "center";
+
+        ctx.fillText("Pau", 210, 286);
+
+        ctx.restore();
+    }
+}
+
+
+// ========================================
+// CONTROL DE ESCENAS Y TRANSICIONES
+// ========================================
+
+function draw(time) {
+
+    sky(reducedMotion ? 0 : time);
+
+    let s = scenes.findIndex(
+        o => time < o.end
+    );
+
+    if (s < 0) {
+        s = scenes.length - 1;
+    }
+
+    let p = clamp(
+        (time - scenes[s].start) /
+        (scenes[s].end - scenes[s].start)
+    );
+
+    if (reducedMotion) {
+        p = 0.98;
+    }
+
+    let fade = reducedMotion ? 1 : Math.min(
+        ease(p * 8),
+        s === 4 ? 1 : ease((1 - p) * 8)
+    );
+
+    ctx.save();
+
+    ctx.globalAlpha = fade;
+
+    switch (s) {
+
+        case 0:
+
+            book(0.12 + 0.88 * ease(p * 1.8));
+
+            particles(
+                210, 285,
+                ease(p),
+                time
+            );
+
+            break;
+
+        case 1:
+
+            paths(p, time);
+
+            break;
+
+        case 2:
+
+            orbit(p, reducedMotion ? 3 : time);
+
+            break;
+
+        case 3:
+
+            constellation(p);
+
+            break;
+
+        case 4:
+
+            book(1, 0.6);
+            heart(p, time);
+
+            break;
+    }
+
+    ctx.restore();
+
+    // Actualizar los textos
+
+    if (index !== s) {
+
+        index = s;
+
+        chapter.textContent = scenes[s].chapter;
+        headline.textContent = scenes[s].title;
+        sub.textContent = scenes[s].sub;
+    }
+
+    words.style.opacity = fade;
+
+    words.style.transform = reducedMotion
+        ? "none"
+        : `translateY(${(1 - fade) * 10}px)`;
+
+    // Barra de reproducción
+
+    progress.style.width =
+        (time / duration * 100) + "%";
+}
+
+
+// ========================================
+// REPRODUCTOR
+// ========================================
+
+function setPlaying(v) {
+
+    playing = v;
+
+    pause.textContent = v ? "Ⅱ" : "▶";
+
+    last = 0;
+}
+
+function begin() {
+
+    cover.hidden = true;
+
+    t = 0;
+
+    setPlaying(true);
+
+    draw(t);
+}
+
+document.getElementById("start").onclick = begin;
+
+document.getElementById("replay").onclick = begin;
+
+pause.onclick = () => {
+
+    if (t >= duration) {
+
+        begin();
+
+        return;
+    }
+
+    setPlaying(!playing);
+};
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+        last = 0;
+    }
+);
+
+function tick(now) {
+
+    if (playing && !document.hidden) {
+
+        if (last) {
+
+            t = Math.min(
+                duration,
+                t + Math.min((now - last) / 1000, 0.1)
+            );
+        }
+
+        last = now;
+
+        draw(t);
+
+        if (t >= duration) {
+            setPlaying(false);
+        }
+
+    } else {
+
+        last = 0;
+    }
+
+    requestAnimationFrame(tick);
+}
+
+resize();
+
+window.addEventListener("resize", resize);
+
+requestAnimationFrame(tick);
+
+</script>
+
 </body>
-
 </html>
+
